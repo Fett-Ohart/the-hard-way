@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Paw Console: one big window with Claude Code, a terminal beside it and a second tab.
+# Usage: paw-console [--continue] [--hard-way] [folder]
+# It starts the claude command already on this computer and changes nothing in it.
+set -euo pipefail
+self=$(readlink -f "$0"); here=$(dirname "$self")
+
+# Second half: runs inside the left terminal.
+if [[ ${1:-} == --inside ]]; then
+  shift
+  # The look draws the penguin itself; without it, draw it here.
+  if [[ ${1:-} == hard && ! -d $here/the-hard-way ]]; then cat "$here/tux.txt"; fi
+  export PATH="$HOME/.local/bin:$PATH"
+  # The Hard Way's own look for Claude Code, if it is installed: loaded for this window only.
+  extra=''; [[ ${1:-} == hard && -d $here/the-hard-way ]] && extra=" --plugin-dir $(printf %q "$here/the-hard-way")"
+  # An interactive shell, so that PATH and aliases from .bashrc count.
+  if [[ ${2:-} == continue ]]; then cmd='claude --continue'; else cmd='claude'; fi; cmd+=$extra
+  bash -ic "if type claude >/dev/null 2>&1; then $cmd; else echo 'Claude Code is not installed here. See https://code.claude.com/docs/en/setup'; fi" || true
+  printf '\nClaude has closed. This is a normal terminal now; type claude to start it again.\n'
+  exec bash -i
+fi
+
+look=plain; talk=new; folder=$HOME
+for a in "$@"; do case $a in
+  --hard-way) look=hard;; --continue) talk=continue;;
+  -*) echo "Unknown option: $a" >&2; exit 2;;
+  *) folder=$(readlink -f -- "$a");; esac; done
+[[ -d $folder ]] || { echo "No such folder: $folder" >&2; exit 2; }
+command -v tilix >/dev/null || { echo "Tilix is missing. Run install.sh again." >&2; exit 1; }
+
+# Tilix reads the layout from session files; Python writes them so odd folder names stay safe.
+tmp=$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/paw-console.XXXXXX")
+python3 -I - "$tmp" "$self" "$look" "$talk" "$folder" <<'PY'
+import json, shlex, sys, uuid
+tmp, me, look, talk, folder = sys.argv[1:]
+W, H = 1500, 850
+# Our own black Tilix profile, made by install.sh.
+profile = "f0c5a11d-7e2b-4d0e-9a57-0b7a11d3ca11"
+def term(width, command=None):
+    t = {"type": "Terminal", "uuid": str(uuid.uuid4()), "directory": folder, "readOnly": False,
+         "profile": profile, "width": width, "height": H}
+    if command: t["overrideCommand"] = command
+    return t
+def save(name, child):
+    json.dump({"type": "Session", "version": "1.0", "uuid": str(uuid.uuid4()), "name": name,
+               "synchronizedInput": False, "width": W, "height": H, "child": child}, open(f"{tmp}/{name}.json", "w"))
+left = round(W * .64)
+save("Claude", {"type": "Paned", "orientation": 0, "position": left, "ratio": .64,
+     "child1": term(left, shlex.join([me, "--inside", look, talk])), "child2": term(W - left)})
+save("Terminal", term(W))
+PY
+( sleep 20; rm -rf -- "$tmp" ) >/dev/null 2>&1 &
+exec tilix --session "$tmp/Terminal.json" --session "$tmp/Claude.json"

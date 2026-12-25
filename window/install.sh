@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Installs Paw Console for this user on Linux Mint (or Ubuntu). Undo: ./install.sh --remove
+set -euo pipefail
+here=$(dirname "$(readlink -f "$0")"); dir=$HOME/.local/share/paw-console; app=$HOME/.local/share/applications/paw-console.desktop
+if [[ ${1:-} == --remove ]]; then rm -f -- "$app" "$dir"/{paw-console,tux.txt}; rm -rf -- "$dir/the-hard-way"; rmdir --ignore-fail-on-non-empty "$dir" 2>/dev/null || true; echo "Paw Console is gone. Tilix and its black color profile are still there."; exit; fi
+fresh=no
+if ! command -v tilix >/dev/null; then
+  echo "Installing Tilix, the terminal program Paw Console uses. Your password is needed for this one step."
+  sudo apt-get install -y tilix
+  fresh=yes
+fi
+mkdir -p "$dir" "$(dirname "$app")"
+cp "$here/paw-console" "$here/tux.txt" "$dir/"
+# The look sits beside this folder in the repository.
+if [[ -f $here/../plugin/.claude-plugin/plugin.json ]]; then rm -rf -- "$dir/the-hard-way"; cp -r "$here/../plugin" "$dir/the-hard-way"; fi
+chmod +x "$dir/paw-console"
+# A fresh Tilix gets tabs along the top. An existing one keeps its own settings.
+if [[ $fresh == yes ]]; then gsettings set com.gexperts.Tilix.Settings use-tabs true; fi
+# Our black profile, added beside the profiles that are already there.
+id=f0c5a11d-7e2b-4d0e-9a57-0b7a11d3ca11
+prof=com.gexperts.Tilix.Profile:/com/gexperts/Tilix/profiles/$id/
+gsettings set "$prof" visible-name 'Paw Console'
+gsettings set "$prof" use-theme-colors false
+gsettings set "$prof" background-color '#000000'
+gsettings set "$prof" foreground-color '#C4C4C4'
+list=$(gsettings get com.gexperts.Tilix.ProfilesList list)
+if [[ $list != *$id* ]]; then
+  if [[ $list == *\'* ]]; then list="${list%]}, '$id']"; else list="['2b7c4080-0ddd-46c5-8f23-563fd3ba789d', '$id']"; fi
+  gsettings set com.gexperts.Tilix.ProfilesList list "$list"
+fi
+# On a fresh Tilix, new tabs are black too.
+if [[ $fresh == yes ]]; then gsettings set com.gexperts.Tilix.ProfilesList default "$id"; fi
+cat > "$app" <<END
+[Desktop Entry]
+Type=Application
+Name=Paw Console
+Comment=A big window that runs Claude Code, with terminals beside it
+Exec="$dir/paw-console"
+Icon=utilities-terminal
+Categories=Development;
+Actions=continue;hard;
+
+[Desktop Action continue]
+Name=Carry on with the last conversation
+Exec="$dir/paw-console" --continue
+
+[Desktop Action hard]
+Name=The Hard Way (Tux edition)
+Exec="$dir/paw-console" --hard-way
+END
+echo "Done. Open the Mint menu and type: Paw Console"
