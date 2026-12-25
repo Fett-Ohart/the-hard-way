@@ -38,6 +38,8 @@ claude plugin uninstall the-hard-way@fett-fun
 
 ## Paw Console: a proper window for it (Linux Mint and Ubuntu)
 
+<img src="window/paw.svg" alt="Paw Console icon: a blue paw on a black tile" width="72">
+
 ![Paw Console: Claude Code on the left, a terminal beside it, and tabs along the top](docs/window.png)
 
 One icon that opens a big black window with Claude Code on the left, already wearing The Hard Way, a normal terminal beside it and a second tab. The **+** button adds tabs, and terminals can be dragged by their title bar to snap somewhere else.

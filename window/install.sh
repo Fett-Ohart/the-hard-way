@@ -2,7 +2,7 @@
 # Installs Paw Console for this user on Linux Mint (or Ubuntu). Undo: ./install.sh --remove
 set -euo pipefail
 here=$(dirname "$(readlink -f "$0")"); dir=$HOME/.local/share/paw-console; app=$HOME/.local/share/applications/paw-console.desktop
-if [[ ${1:-} == --remove ]]; then rm -f -- "$app" "$dir"/{paw-console,inside.bashrc,tux.txt}; rm -rf -- "$dir/the-hard-way"; rmdir --ignore-fail-on-non-empty "$dir" 2>/dev/null || true; echo "Paw Console is gone. Tilix and its black color profile are still there."; exit; fi
+if [[ ${1:-} == --remove ]]; then rm -f -- "$app" "$dir"/{paw-console,inside.bashrc,tux.txt,paw.svg}; rm -rf -- "$dir/the-hard-way"; rmdir --ignore-fail-on-non-empty "$dir" 2>/dev/null || true; echo "Paw Console is gone. Tilix and its black color profile are still there."; exit; fi
 fresh=no
 if ! command -v tilix >/dev/null; then
   echo "Installing Tilix, the terminal program Paw Console uses. Your password is needed for this one step."
@@ -10,7 +10,7 @@ if ! command -v tilix >/dev/null; then
   fresh=yes
 fi
 mkdir -p "$dir" "$(dirname "$app")"
-cp "$here/paw-console" "$here/inside.bashrc" "$here/tux.txt" "$dir/"
+cp "$here/paw-console" "$here/inside.bashrc" "$here/tux.txt" "$here/paw.svg" "$dir/"
 # The look sits beside this folder in the repository.
 if [[ -f $here/../plugin/.claude-plugin/plugin.json ]]; then rm -rf -- "$dir/the-hard-way"; cp -r "$here/../plugin" "$dir/the-hard-way"; fi
 chmod +x "$dir/paw-console"
@@ -39,7 +39,8 @@ Type=Application
 Name=Paw Console
 Comment=A big window that runs Claude Code, with terminals beside it
 Exec="$dir/paw-console"
-Icon=utilities-terminal
+Icon=$dir/paw.svg
+StartupWMClass=paw-console
 Categories=Development;
 Actions=continue;plain;
 

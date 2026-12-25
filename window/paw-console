@@ -45,4 +45,5 @@ save("Claude", {"type": "Paned", "orientation": 0, "position": left, "ratio": .6
 save("Terminal", term(W))
 PY
 ( sleep 20; rm -rf -- "$tmp" ) >/dev/null 2>&1 &
-exec tilix --session "$tmp/Terminal.json" --session "$tmp/Claude.json"
+# Its own group and class keep it apart from normal Tilix windows, so the taskbar shows the paw.
+exec tilix --group=paw --class=paw-console --name=paw-console --session "$tmp/Terminal.json" --session "$tmp/Claude.json"
