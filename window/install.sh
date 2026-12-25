@@ -41,14 +41,14 @@ Comment=A big window that runs Claude Code, with terminals beside it
 Exec="$dir/paw-console"
 Icon=utilities-terminal
 Categories=Development;
-Actions=continue;hard;
+Actions=continue;plain;
 
 [Desktop Action continue]
 Name=Carry on with the last conversation
 Exec="$dir/paw-console" --continue
 
-[Desktop Action hard]
-Name=The Hard Way (Tux edition)
-Exec="$dir/paw-console" --hard-way
+[Desktop Action plain]
+Name=Plain Claude Code, without the look
+Exec="$dir/paw-console" --plain
 END
 echo "Done. Open the Mint menu and type: Paw Console"

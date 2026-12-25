@@ -40,16 +40,16 @@ claude plugin uninstall the-hard-way@fett-fun
 
 ![Paw Console: Claude Code on the left, a terminal beside it, and tabs along the top](docs/window.png)
 
-One icon that opens a big black window with Claude Code on the left, a normal terminal beside it and a second tab. The **+** button adds tabs, and terminals can be dragged by their title bar to snap somewhere else.
+One icon that opens a big black window with Claude Code on the left, already wearing The Hard Way, a normal terminal beside it and a second tab. The **+** button adds tabs, and terminals can be dragged by their title bar to snap somewhere else.
 
 ```bash
 git clone https://github.com/Fett-Ohart/the-hard-way
 bash the-hard-way/window/install.sh
 ```
 
-Then open the menu and type **Paw Console**. Right-click its icon for **The Hard Way**. It uses [Tilix](https://gnunn1.github.io/tilix-web/), a free terminal program, and asks for your password once to install it. To remove it, run `bash the-hard-way/window/install.sh --remove`.
+Then open the menu and type **Paw Console**. The look comes with it, so you don't need the step above. Right-click the icon if you want plain Claude Code. It uses [Tilix](https://gnunn1.github.io/tilix-web/), a free terminal program, and asks for your password once to install it. To remove it, run `bash the-hard-way/window/install.sh --remove`.
 
-It starts the Claude Code you already have, with your own sign-in, and changes nothing in it. It opens in a folder of its own, `paw-console` in your home folder. The first time, Claude Code asks whether you trust that folder, and it remembers your answer. To work somewhere else, start it with `~/.local/share/paw-console/paw-console /path/to/folder`.
+It starts the Claude Code you already have, with your own sign-in, and changes nothing in it: the look is loaded for that window only. If Claude closes, the terminal stays, and `paw` starts it again. It opens in a folder of its own, `paw-console` in your home folder. The first time, Claude Code asks whether you trust that folder, and it remembers your answer. To work somewhere else, start it with `~/.local/share/paw-console/paw-console /path/to/folder`.
 
 The installer makes a few Tilix settings: a black "Paw Console" profile, and no start-up warning about shell settings. If Tilix is new on your computer, it also turns on tabs and makes the black profile the default.
 

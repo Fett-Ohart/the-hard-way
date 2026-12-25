@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Paw Console: one big window with Claude Code, a terminal beside it and a second tab.
-# Usage: paw-console [--continue] [--hard-way] [folder]
+# Claude wears The Hard Way, unless you ask for --plain.
+# Usage: paw-console [--continue] [--plain] [folder]
 # It starts the claude command already on this computer and changes nothing in it.
 set -euo pipefail
 self=$(readlink -f "$0"); here=$(dirname "$self")
@@ -13,9 +14,9 @@ if [[ ${1:-} == --inside ]]; then
 fi
 
 # Its own folder: Claude Code remembers "Yes, I trust this folder" there, but not for the home folder.
-look=plain; talk=new; folder=$HOME/paw-console
+look=hard; talk=new; folder=$HOME/paw-console
 for a in "$@"; do case $a in
-  --hard-way) look=hard;; --continue) talk=continue;;
+  --plain) look=plain;; --hard-way) look=hard;; --continue) talk=continue;;
   -*) echo "Unknown option: $a" >&2; exit 2;;
   *) folder=$(readlink -f -- "$a");; esac; done
 if [[ $folder == "$HOME/paw-console" ]]; then mkdir -p "$folder"; fi

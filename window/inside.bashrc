@@ -3,20 +3,18 @@
 [[ -f ~/.bashrc ]] && . ~/.bashrc
 [[ :$PATH: == *:$HOME/.local/bin:* ]] || PATH=$HOME/.local/bin:$PATH
 
-paw_start() {
+# "paw" starts Claude Code the way this window does. The look is loaded for this terminal only.
+paw() {
   local args=()
-  [[ $PAW_TALK == continue ]] && args+=(--continue)
   if [[ $PAW_LOOK == hard ]]; then
-    # The look draws the penguin itself and is loaded for this window only.
+    # The look draws the penguin itself.
     if [[ -d $PAW_HERE/the-hard-way ]]; then args+=(--plugin-dir "$PAW_HERE/the-hard-way"); else cat "$PAW_HERE/tux.txt"; fi
   fi
   if ! type claude >/dev/null 2>&1; then
     printf 'Claude Code is not installed here. See https://code.claude.com/docs/en/setup\n'
-    return
+    return 1
   fi
-  claude "${args[@]}"
-  printf '\nClaude has closed, and this is a normal terminal now.\nTo start Claude again, type:  claude\n\n'
+  claude "${args[@]}" "$@"
+  printf '\nClaude has closed, and this is a normal terminal now.\nTo start Claude again, type:  paw\n\n'
 }
-paw_start
-unset -f paw_start
-unset PAW_LOOK PAW_TALK PAW_HERE
+if [[ $PAW_TALK == continue ]]; then paw --continue; else paw; fi
