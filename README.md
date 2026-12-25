@@ -49,7 +49,9 @@ bash the-hard-way/window/install.sh
 
 Then open the menu and type **Paw Console**. Right-click its icon for **The Hard Way**. It uses [Tilix](https://gnunn1.github.io/tilix-web/), a free terminal program, and asks for your password once to install it. To remove it, run `bash the-hard-way/window/install.sh --remove`.
 
-It starts the Claude Code you already have, with your own sign-in, and changes nothing in it.
+It starts the Claude Code you already have, with your own sign-in, and changes nothing in it. It opens in a folder of its own, `paw-console` in your home folder. The first time, Claude Code asks whether you trust that folder, and it remembers your answer. To work somewhere else, start it with `~/.local/share/paw-console/paw-console /path/to/folder`.
+
+The installer makes a few Tilix settings: a black "Paw Console" profile, and no start-up warning about shell settings. If Tilix is new on your computer, it also turns on tabs and makes the black profile the default.
 
 ## Privacy
 
