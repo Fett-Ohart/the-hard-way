@@ -1,7 +1,14 @@
 {
   "name": "fett-fun",
-  "owner": { "name": "Fett" },
+  "owner": {
+    "name": "Fett"
+  },
   "plugins": [
-    { "name": "the-hard-way", "source": "./plugin", "description": "Dresses Claude Code up as a bare Arch Linux installer. A fan-made parody that only changes looks." }
-  ]
+    {
+      "name": "the-hard-way",
+      "source": "./plugin",
+      "description": "Dresses Claude Code up as a bare Arch Linux installer. A fan-made parody that only changes looks."
+    }
+  ],
+  "description": "Fun add-ons for Claude Code, by Fett"
 }

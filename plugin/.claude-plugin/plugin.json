@@ -1,0 +1,10 @@
+{
+  "name": "the-hard-way",
+  "displayName": "The Hard Way",
+  "version": "0.1.0",
+  "description": "A fan-made parody look for the terminal: a penguin holding up the Arch Linux logo at start-up, grumpy installer lines on the spinner, pacman-style marks on tool rows and dry remarks. It changes looks only.",
+  "author": { "name": "Fett" },
+  "homepage": "https://github.com/Fett-Ohart/the-hard-way",
+  "repository": "https://github.com/Fett-Ohart/the-hard-way",
+  "license": "MIT"
+}

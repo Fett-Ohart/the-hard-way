@@ -8,30 +8,29 @@ There is no installer. You are the installer.
 
 ![Preview: an ASCII penguin holds up the Arch Linux logo while a bug gets fixed with grumpy package-manager messages](docs/preview.gif)
 
-<sub>A scripted preview of the look. The real thing answers with the real Claude.</sub>
+<sub>A scripted preview of the idea. In real use, Claude Code keeps its own logo, prompt and answers, and the look is added around them.</sub>
 
 </div>
 
 ## What you get
 
-- **A penguin.** Top left, holding up the logo, in full ASCII.
-- **Installer manners.** Tool calls read like package-manager output: `::` when something starts, `==>` when it is done, `error:` when it is not.
+- **A penguin.** At the start of a session, on the left, holding up the logo in full ASCII.
+- **Installer manners.** Tool calls get package-manager marks: `::` while something runs, `==>` when it is done, `error:` when it is not.
 - **Dry remarks** while you wait. This is covered in the wiki.
 
-Only the looks change. What Claude says, reads and does stays exactly as it was.
+Only the looks change, and only in the terminal. What Claude says, reads and does stays exactly as it was. The [look's own page](plugin/README.md) lists everything it touches.
 
 ## Install the look
 
-You need [Claude Code](https://code.claude.com/docs/en/setup) 2.1.314 or newer. In your terminal:
+You need [Claude Code](https://code.claude.com/docs/en/setup) 2.1.314 or newer. Inside Claude Code, type:
 
-```bash
-claude plugin marketplace add Fett-Ohart/the-hard-way
-claude plugin install the-hard-way@fett-fun
+```text
+/plugin install the-hard-way --marketplace Fett-Ohart/the-hard-way
 ```
 
-Start a new `claude` session and enjoy the disapproval.
+Start a new `claude` session and enjoy the disapproval. For the full effect, use a terminal with a black background, at least 60 columns wide.
 
-To get rid of it:
+To get rid of it, in your shell:
 
 ```bash
 claude plugin uninstall the-hard-way@fett-fun
