@@ -42,6 +42,8 @@ claude plugin uninstall the-hard-way@fett-fun
 
 ![Paw Console: Claude Code on the left, a terminal beside it, and tabs along the top](docs/window.png)
 
+<sub>The very first start, when Claude Code asks for its colors. The penguin turns up once that is done.</sub>
+
 One icon that opens a big black window with Claude Code on the left, already wearing The Hard Way, a normal terminal beside it and a second tab. The **+** button adds tabs, and terminals can be dragged by their title bar to snap somewhere else.
 
 ```bash
