@@ -53,13 +53,32 @@ bash the-hard-way/window/install.sh
 
 Then open the menu and type **Paw Console**. The look comes with it, so you don't need the step above. Right-click the icon if you want plain Claude Code. It uses [Tilix](https://gnunn1.github.io/tilix-web/), a free terminal program, and asks for your password once to install it. To remove it, run `bash the-hard-way/window/install.sh --remove`.
 
-It starts the Claude Code you already have, with your own sign-in, and changes nothing in it: the look is loaded for that window only. If Claude closes, the terminal stays, and `paw` starts it again. It opens in a folder of its own, `paw-console` in your home folder. The first time, Claude Code asks whether you trust that folder, and it remembers your answer. To work somewhere else, start it with `~/.local/share/paw-console/paw-console /path/to/folder`.
+It starts the Claude Code you already have, with your own sign-in, and changes nothing in it: the look and the tool for reading a shown terminal are loaded for that window only. If Claude closes, the terminal stays, and `paw` starts it again. It opens in a folder of its own, `paw-console` in your home folder. The first time, Claude Code asks whether you trust that folder, and it remembers your answer. To work somewhere else, start it with `~/.local/share/paw-console/paw-console /path/to/folder`.
 
-The installer makes a few Tilix settings: a black "Paw Console" profile, and no start-up warning about shell settings. If Tilix is new on your computer, it also turns on tabs and makes the black profile the default.
+### Show Claude a terminal
+
+Something went wrong in the terminal and you don't want to copy and paste it? Press **Show Claude Terminal 1** in the strip above it, and ask Claude what happened.
+
+![The strip with its buttons. A green line with an eye says that Claude can see Terminal 1](docs/eye.png)
+
+- It is off until you press the button. Press **Hide** and it is off again.
+- Claude sees one terminal at a time, the one you picked. New tabs and split terminals get a button too. If you have several Paw Console windows open, they share that one: the Claude in each of them can see it.
+- While a terminal is shown, there is an eye in the strip and in that terminal's title. The strip also says when Claude last looked.
+- Claude can read there, not type. It sees what is on the screen and what scrolled by before you pressed the button, up to about the last 500,000 characters. Type `clear` to wipe that.
+- One small loss: Tilix can't tell anymore that something is still running in these terminals, so it won't warn you when you close one halfway.
+- Close the strip and nothing is shown anymore. It comes back the next time you open Paw Console.
+
+**Know this before you press it:** what Claude reads goes to Anthropic, like anything you type to Claude. If there is a key or a token on that screen, it goes along. Passwords you type for `sudo` don't appear on the screen, so they are not in there. The button keeps Claude from looking by accident. It is not a lock against programs that run under your own name on your computer, and that includes commands you allow Claude to run.
+
+The installer makes a few Tilix settings: a black "Paw Console" profile whose terminals can be shown to Claude, and no start-up warning about shell settings. If Tilix is new on your computer, it also turns on tabs and makes the black profile the default.
 
 ## Privacy
 
-The look and the window send nothing anywhere and collect nothing.
+The look and the window send nothing anywhere themselves and collect nothing. A terminal's recent output is kept in memory while that terminal is open, never on disk, and only goes to Claude if you [show it](#show-claude-a-terminal) and Claude looks.
+
+## What changed
+
+See the [changelog](CHANGELOG.md).
 
 ## Problems or ideas
 
