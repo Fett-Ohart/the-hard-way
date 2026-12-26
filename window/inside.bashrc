@@ -5,7 +5,10 @@
 
 # "paw" starts Claude Code the way this window does. The look is loaded for this terminal only.
 paw() {
-  local args=()
+  # The eye: one extra tool, for this window only, that reads the terminal you show Claude.
+  # Pressing "Show Claude" is the permission, so Claude Code needn't ask again.
+  # The = matters: without it, words after "paw" would be taken for more tool names.
+  local args=(--mcp-config "$PAW_HERE/eye.json" --allowedTools=mcp__paw__read_terminal)
   if [[ $PAW_LOOK == hard ]]; then
     # The look draws the penguin itself.
     if [[ -d $PAW_HERE/the-hard-way ]]; then args+=(--plugin-dir "$PAW_HERE/the-hard-way"); else cat "$PAW_HERE/tux.txt"; fi

@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "paw": { "command": "python3", "args": ["-I", "${PAW_HERE}/eye.py", "claude"] }
+  }
+}
