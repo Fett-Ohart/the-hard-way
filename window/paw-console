@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Paw Console: one big window with Claude Code, a terminal beside it and a second tab.
+# The strip above the terminal lets you show Claude one terminal (eye.py).
 # Claude wears The Hard Way, unless you ask for --plain.
 # Usage: paw-console [--continue] [--plain] [folder]
 # It starts the claude command already on this computer and changes nothing in it.
@@ -12,6 +13,14 @@ if [[ ${1:-} == --inside ]]; then
   export PAW_LOOK=$2 PAW_TALK=$3 PAW_HERE=$here
   exec bash --rcfile "$here/inside.bashrc" -i
 fi
+
+# Terminals made by the black Tilix profile start here. Inside Paw Console they can be shown to
+# Claude; in any other Tilix window this is just your shell.
+if [[ ${1:-} == --terminal ]]; then
+  if [[ -n ${2:-}${PAW_CONSOLE:-} ]] && command -v python3 >/dev/null; then exec python3 -I "$here/eye.py" terminal "${2:-1}"; fi
+  exec "${SHELL:-/bin/bash}"
+fi
+if [[ ${1:-} == --bar ]]; then exec python3 -I "$here/eye.py" bar; fi
 
 # Its own folder: Claude Code remembers "Yes, I trust this folder" there, but not for the home folder.
 look=hard; talk=new; folder=$HOME/paw-console
@@ -28,22 +37,27 @@ tmp=$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/paw-console.XXXXXX")
 python3 -I - "$tmp" "$self" "$look" "$talk" "$folder" <<'PY'
 import json, shlex, sys, uuid
 tmp, me, look, talk, folder = sys.argv[1:]
-W, H = 1500, 850
+W, H, STRIP = 1500, 850, 95
 # Our own black Tilix profile, made by install.sh.
 profile = "f0c5a11d-7e2b-4d0e-9a57-0b7a11d3ca11"
-def term(width, command=None):
-    t = {"type": "Terminal", "uuid": str(uuid.uuid4()), "directory": folder, "readOnly": False,
-         "profile": profile, "width": width, "height": H}
-    if command: t["overrideCommand"] = command
-    return t
+def term(width, height, command):
+    return {"type": "Terminal", "uuid": str(uuid.uuid4()), "directory": folder, "readOnly": False,
+         "profile": profile, "width": width, "height": height,
+         "overrideCommand": shlex.join(command)}
 def save(name, child):
     json.dump({"type": "Session", "version": "1.0", "uuid": str(uuid.uuid4()), "name": name,
                "synchronizedInput": False, "width": W, "height": H, "child": child}, open(f"{tmp}/{name}.json", "w"))
 left = round(W * .64)
 save("Claude", {"type": "Paned", "orientation": 0, "position": left, "ratio": .64,
-     "child1": term(left, shlex.join([me, "--inside", look, talk])), "child2": term(W - left)})
-save("Terminal", term(W))
+     "child1": term(left, H, [me, "--inside", look, talk]),
+     "child2": {"type": "Paned", "orientation": 1, "position": STRIP, "ratio": STRIP / H,
+                "child1": term(W - left, STRIP, [me, "--bar"]),
+                "child2": term(W - left, H - STRIP, [me, "--terminal", "1"])}})
+save("Terminal", term(W, H, [me, "--terminal", "2"]))
 PY
 ( sleep 20; rm -rf -- "$tmp" ) >/dev/null 2>&1 &
 # Its own group and class keep it apart from normal Tilix windows, so the taskbar shows the paw.
+export PAW_CONSOLE=1
+# The buttons only obey a person, and this marks what Claude Code starts. A window it opened is yours.
+unset CLAUDECODE
 exec tilix --group=paw --class=paw-console --name=paw-console --session "$tmp/Terminal.json" --session "$tmp/Claude.json"

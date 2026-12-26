@@ -2,7 +2,16 @@
 # Installs Paw Console for this user on Linux Mint (or Ubuntu). Undo: ./install.sh --remove
 set -euo pipefail
 here=$(dirname "$(readlink -f "$0")"); dir=$HOME/.local/share/paw-console; app=$HOME/.local/share/applications/paw-console.desktop
-if [[ ${1:-} == --remove ]]; then rm -f -- "$app" "$dir"/{paw-console,inside.bashrc,tux.txt,paw.svg}; rm -rf -- "$dir/the-hard-way"; rmdir --ignore-fail-on-non-empty "$dir" 2>/dev/null || true; echo "Paw Console is gone. Tilix and its black color profile are still there."; exit; fi
+id=f0c5a11d-7e2b-4d0e-9a57-0b7a11d3ca11
+prof=com.gexperts.Tilix.Profile:/com/gexperts/Tilix/profiles/$id/
+if [[ ${1:-} == --remove ]]; then
+  # The black profile stays, so it must not start a file that is gone.
+  gsettings reset "$prof" use-custom-command 2>/dev/null || true
+  gsettings reset "$prof" custom-command 2>/dev/null || true
+  gsettings reset "$prof" terminal-title 2>/dev/null || true
+  rm -f -- "$app" "$dir"/{paw-console,inside.bashrc,eye.py,eye.json,tux.txt,paw.svg}; rm -rf -- "$dir/the-hard-way"; rmdir --ignore-fail-on-non-empty "$dir" 2>/dev/null || true; echo "Paw Console is gone. Tilix and its black color profile are still there."
+  exit
+fi
 fresh=no
 if ! command -v tilix >/dev/null; then
   echo "Installing Tilix, the terminal program Paw Console uses. Your password is needed for this one step."
@@ -10,7 +19,7 @@ if ! command -v tilix >/dev/null; then
   fresh=yes
 fi
 mkdir -p "$dir" "$(dirname "$app")"
-cp "$here/paw-console" "$here/inside.bashrc" "$here/tux.txt" "$here/paw.svg" "$dir/"
+cp "$here/paw-console" "$here/inside.bashrc" "$here/eye.py" "$here/eye.json" "$here/tux.txt" "$here/paw.svg" "$dir/"
 # The look sits beside this folder in the repository.
 if [[ -f $here/../plugin/.claude-plugin/plugin.json ]]; then rm -rf -- "$dir/the-hard-way"; cp -r "$here/../plugin" "$dir/the-hard-way"; fi
 chmod +x "$dir/paw-console"
@@ -20,12 +29,14 @@ if [[ $fresh == yes ]]; then gsettings set com.gexperts.Tilix.Settings use-tabs 
 # affects which folder a newly split terminal opens in, so the message is switched off.
 gsettings set com.gexperts.Tilix.Settings warn-vte-config-issue false
 # Our black profile, added beside the profiles that are already there.
-id=f0c5a11d-7e2b-4d0e-9a57-0b7a11d3ca11
-prof=com.gexperts.Tilix.Profile:/com/gexperts/Tilix/profiles/$id/
 gsettings set "$prof" visible-name 'Paw Console'
 gsettings set "$prof" use-theme-colors false
 gsettings set "$prof" background-color '#000000'
 gsettings set "$prof" foreground-color '#C4C4C4'
+# New tabs and splits get a number and a "Show Claude" button too. The title says which is which.
+gsettings set "$prof" terminal-title "'\${title}'"
+gsettings set "$prof" use-custom-command true
+gsettings set "$prof" custom-command "\"'$dir/paw-console' --terminal\""
 list=$(gsettings get com.gexperts.Tilix.ProfilesList list)
 if [[ $list != *$id* ]]; then
   if [[ $list == *\'* ]]; then list="${list%]}, '$id']"; else list="['2b7c4080-0ddd-46c5-8f23-563fd3ba789d', '$id']"; fi
@@ -52,4 +63,4 @@ Exec="$dir/paw-console" --continue
 Name=Plain Claude Code, without the look
 Exec="$dir/paw-console" --plain
 END
-echo "Done. Open the Mint menu and type: Paw Console"
+echo "Done. If a Paw Console window is open, close it first. Then open the Mint menu and type: Paw Console"
