@@ -13,6 +13,8 @@ paw() {
     # The look draws the penguin itself.
     if [[ -d $PAW_HERE/the-hard-way ]]; then args+=(--plugin-dir "$PAW_HERE/the-hard-way"); else cat "$PAW_HERE/tux.txt"; fi
   fi
+  # Set PAW_REMOTE to a name to steer this conversation from the Claude app or claude.ai/code too.
+  if [[ -n ${PAW_REMOTE:-} ]]; then args+=(--remote-control "$PAW_REMOTE"); fi
   if ! type claude >/dev/null 2>&1; then
     printf 'Claude Code is not installed here. See https://code.claude.com/docs/en/setup\n'
     return 1

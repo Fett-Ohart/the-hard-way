@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-27
+
+**Paw Console can start with Remote Control on.**
+
+- New: set `PAW_REMOTE` to a name when you start Paw Console, and you can carry on with that conversation in the Claude app. Without it, everything stays as it was.
+
 ## 2026-12-26
 
 **Paw Console can show Claude a terminal.**
