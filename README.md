@@ -36,7 +36,7 @@ To get rid of it, in your shell:
 claude plugin uninstall the-hard-way@fett-fun
 ```
 
-## Paw Console: a proper window for it (Linux Mint and Ubuntu)
+## Paw Console: a proper window for it (Linux Mint, Ubuntu and SteamOS)
 
 <img src="window/paw.svg" alt="Paw Console icon: a blue paw on a black tile" width="72">
 
@@ -53,6 +53,14 @@ bash the-hard-way/window/install.sh
 
 Then open the menu and type **Paw Console**. The look comes with it, so you don't need the step above. Right-click the icon if you want plain Claude Code. It uses [Tilix](https://gnunn1.github.io/tilix-web/), a free terminal program, and asks for your password once to install it. To remove it, run `bash the-hard-way/window/install.sh --remove`.
 
+**On SteamOS** (Desktop Mode) and other KDE systems without `apt`, the same window opens in Konsole, the terminal that is already there. Nothing is added to the system, no password is needed, and it all sits in your home folder, so a SteamOS update leaves it alone. Paste this into Konsole:
+
+```bash
+curl -fsSL https://github.com/Fett-Ohart/the-hard-way/archive/refs/heads/main.tar.gz | tar -xz -C /tmp && bash /tmp/the-hard-way-main/window/install.sh
+```
+
+Then look for **Paw Console** in the start menu. The taskbar shows Konsole's icon there instead of the paw. To remove it, paste the same line with ` --remove` at the end. Your own Konsole profiles and settings stay as they are.
+
 It starts the Claude Code you already have, with your own sign-in, and changes nothing in it: the look and the tool for reading a shown terminal are loaded for that window only. If Claude closes, the terminal stays, and `paw` starts it again. It opens in a folder of its own, `paw-console` in your home folder. The first time, Claude Code asks whether you trust that folder, and it remembers your answer. To work somewhere else, start it with `~/.local/share/paw-console/paw-console /path/to/folder`.
 
 Want to carry on from your phone? Start it with Claude Code's Remote Control on: `PAW_REMOTE="My computer" ~/.local/share/paw-console/paw-console`. The conversation then shows up in the Claude app under that name. Without `PAW_REMOTE`, nothing changes. If a Paw Console window is already open, close it first.
@@ -67,12 +75,12 @@ Something went wrong in the terminal and you don't want to copy and paste it? Pr
 - Claude sees one terminal at a time, the one you picked. New tabs and split terminals get a button too. If you have several Paw Console windows open, they share that one: the Claude in each of them can see it.
 - While a terminal is shown, there is an eye in the strip and in that terminal's title. The strip also says when Claude last looked.
 - Claude can read there, not type. It sees what is on the screen and what scrolled by before you pressed the button, up to about the last 500,000 characters. Type `clear` to wipe that.
-- One small loss: Tilix can't tell anymore that something is still running in these terminals, so it won't warn you when you close one halfway.
+- One small loss: the window can't tell anymore that something is still running in these terminals, so it won't warn you when you close one halfway.
 - Close the strip and nothing is shown anymore. It comes back the next time you open Paw Console.
 
 **Know this before you press it:** what Claude reads goes to Anthropic, like anything you type to Claude. If there is a key or a token on that screen, it goes along. Passwords you type for `sudo` don't appear on the screen, so they are not in there. The button keeps Claude from looking by accident. It is not a lock against programs that run under your own name on your computer, and that includes commands you allow Claude to run.
 
-The installer makes a few Tilix settings: a black "Paw Console" profile whose terminals can be shown to Claude, and no start-up warning about shell settings. If Tilix is new on your computer, it also turns on tabs and makes the black profile the default.
+On Mint and Ubuntu, the installer makes a few Tilix settings: a black "Paw Console" profile whose terminals can be shown to Claude, and no start-up warning about shell settings. If Tilix is new on your computer, it also turns on tabs and makes the black profile the default. In Konsole it only adds a black "Paw Console" profile and its colors.
 
 ## Privacy
 
@@ -90,4 +98,4 @@ See the [changelog](CHANGELOG.md).
 
 Made by Fett. The code is under the [MIT License](LICENSE).
 
-This is a fan-made parody. It is not affiliated with, sponsored by or endorsed by Arch Linux or Anthropic. The Arch Linux name and logo are trademarks of their owner. Tux was created by Larry Ewing with [The GIMP](https://www.gimp.org/). Tilix is a separate project under the MPL 2.0.
+This is a fan-made parody. It is not affiliated with, sponsored by or endorsed by Arch Linux or Anthropic. The Arch Linux name and logo are trademarks of their owner. Tux was created by Larry Ewing with [The GIMP](https://www.gimp.org/). Tilix is a separate project under the MPL 2.0, and Konsole is a separate project by KDE.
