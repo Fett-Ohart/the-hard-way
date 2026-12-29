@@ -1,0 +1,8 @@
+[Desktop Entry]
+DefaultProfile[$i]=PawConsole.profile
+
+[KonsoleWindow]
+RememberWindowSize[$i]=false
+
+[TabBar]
+TabBarVisibility[$i]=AlwaysShowTabBar

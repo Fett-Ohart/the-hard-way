@@ -1,0 +1,19 @@
+{
+  "Orientation": "Horizontal",
+  "Widgets": [
+    {
+      "SessionRestoreId": 0
+    },
+    {
+      "Orientation": "Vertical",
+      "Widgets": [
+        {
+          "SessionRestoreId": 0
+        },
+        {
+          "SessionRestoreId": 0
+        }
+      ]
+    }
+  ]
+}

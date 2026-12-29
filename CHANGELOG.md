@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-29
+
+**Paw Console runs on SteamOS.**
+
+- New: on SteamOS and other KDE systems without `apt`, the window opens in Konsole, which is already there: Claude Code on the left, a terminal beside it, a second tab and the **Show Claude** strip. No password, nothing added to the system.
+- Good to know: the taskbar shows Konsole's icon there, not the paw.
+- The installer now says so if Claude Code for the terminal isn't on the computer yet.
+- On Linux Mint and Ubuntu nothing changes.
+
 ## 2026-12-27
 
 **Paw Console can start with Remote Control on.**

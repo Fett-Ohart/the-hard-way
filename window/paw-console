@@ -20,6 +20,23 @@ if [[ ${1:-} == --terminal ]]; then
   if [[ -n ${2:-}${PAW_CONSOLE:-} ]] && command -v python3 >/dev/null; then exec python3 -I "$here/eye.py" terminal "${2:-1}"; fi
   exec "${SHELL:-/bin/bash}"
 fi
+# In Konsole every pane starts here, because its layout files can't name a command in all versions.
+# Konsole counts its terminals as it opens them: Claude, the strip, the one beside it, the second tab.
+if [[ ${1:-} == --pane ]]; then
+  if [[ -z ${PAW_CONSOLE:-} ]]; then exec "${SHELL:-/bin/bash}"; fi
+  # Programs started from here should not see the settings that were only meant for this window.
+  if [[ -n ${PAW_XDG:-} ]]; then export XDG_CONFIG_DIRS=$PAW_XDG; else unset XDG_CONFIG_DIRS; fi
+  if [[ -n ${PAW_STATE:-} ]]; then export XDG_STATE_HOME=$PAW_STATE; else unset XDG_STATE_HOME; fi
+  unset PAW_XDG PAW_STATE
+  case ${KONSOLE_DBUS_SESSION:-} in
+    /Sessions/1) cd -- "$PAW_FOLDER"; "$here/konsole/arrange.sh" </dev/null >/dev/null 2>&1 &
+                 exec "$self" --inside "$PAW_LOOK" "$PAW_TALK";;
+    /Sessions/2) exec "$self" --bar;;
+    /Sessions/3) cd -- "$PAW_FOLDER"; exec "$self" --terminal 1;;
+    /Sessions/4) exec "$self" --terminal 2;;
+    *) exec "$self" --terminal 1;;       # takes the first free number
+  esac
+fi
 if [[ ${1:-} == --bar ]]; then exec python3 -I "$here/eye.py" bar; fi
 
 # Its own folder: Claude Code remembers "Yes, I trust this folder" there, but not for the home folder.
@@ -30,7 +47,19 @@ for a in "$@"; do case $a in
   *) folder=$(readlink -f -- "$a");; esac; done
 if [[ $folder == "$HOME/paw-console" ]]; then mkdir -p "$folder"; fi
 [[ -d $folder ]] || { echo "No such folder: $folder" >&2; exit 2; }
-command -v tilix >/dev/null || { echo "Tilix is missing. Run install.sh again." >&2; exit 1; }
+# SteamOS and other KDE desktops without Tilix: the same window, in Konsole.
+if ! command -v tilix >/dev/null; then
+  [[ -f $here/konsole/layout.json ]] && command -v konsole >/dev/null || { echo "Tilix is missing. Run install.sh again." >&2; exit 1; }
+  export PAW_CONSOLE=1 PAW_LOOK=$look PAW_TALK=$talk PAW_FOLDER=$folder PAW_XDG=${XDG_CONFIG_DIRS:-} PAW_STATE=${XDG_STATE_HOME:-}
+  # Our few Konsole settings count for this window only. Your own Konsole stays as it is.
+  export XDG_CONFIG_DIRS=$here/konsole:${XDG_CONFIG_DIRS:-/etc/xdg}
+  # Konsole remembers window sizes here. In a folder of our own, so your Konsole keeps its size.
+  export XDG_STATE_HOME=$here/konsole/state
+  # The buttons only obey a person, and this marks what Claude Code starts.
+  unset CLAUDECODE
+  cd -- "$folder"
+  exec konsole --separate --layout "$here/konsole/layout.json"
+fi
 
 # Tilix reads the layout from session files; Python writes them so odd folder names stay safe.
 tmp=$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/paw-console.XXXXXX")
