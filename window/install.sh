@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Installs Paw Console for this user on Linux Mint or Ubuntu (in Tilix), or on SteamOS and other KDE
 # desktops (in Konsole, which is already there). Undo: ./install.sh --remove
+# With --use COMMAND, Paw Console starts that command instead of claude.
 set -euo pipefail
+case "$#:${1:-}" in 0:|1:--remove|2:--use) ;; *) echo "Usage: install.sh [--use COMMAND | --remove]" >&2; exit 2;; esac
 here=$(dirname "$(readlink -f "$0")"); dir=$HOME/.local/share/paw-console; app=$HOME/.local/share/applications/paw-console.desktop
 id=f0c5a11d-7e2b-4d0e-9a57-0b7a11d3ca11
 konsole=$HOME/.local/share/konsole
@@ -12,6 +14,7 @@ if [[ ${1:-} == --remove ]]; then
   gsettings reset "$prof" custom-command 2>/dev/null || true
   gsettings reset "$prof" terminal-title 2>/dev/null || true
   rm -f -- "$app" "$dir"/{paw-console,inside.bashrc,eye.py,eye.json,tux.txt,paw.svg}; rm -f -- "$konsole"/PawConsole.{profile,colorscheme}
+  choice=${XDG_CONFIG_HOME:-$HOME/.config}/paw-console; rm -f -- "$choice/command"; rmdir -- "$choice" 2>/dev/null || true
   rm -rf -- "$dir/the-hard-way" "$dir/konsole"; rmdir --ignore-fail-on-non-empty "$dir" 2>/dev/null || true; echo "Paw Console is gone."
   if command -v tilix >/dev/null; then echo "Tilix and its black color profile are still there."; fi
   exit
@@ -31,6 +34,7 @@ cp "$here/paw-console" "$here/inside.bashrc" "$here/eye.py" "$here/eye.json" "$h
 # The look sits beside this folder in the repository.
 if [[ -f $here/../plugin/.claude-plugin/plugin.json ]]; then rm -rf -- "$dir/the-hard-way"; cp -r "$here/../plugin" "$dir/the-hard-way"; fi
 chmod +x "$dir/paw-console"
+if [[ ${1:-} == --use ]]; then "$dir/paw-console" --use "$2"; fi
 if [[ $in == konsole ]]; then
   # A black Konsole profile of our own. Your other profiles and your default stay as they are.
   rm -rf -- "$dir/konsole"; cp -r "$here/konsole" "$dir/konsole"; chmod +x "$dir/konsole/arrange.sh"

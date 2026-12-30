@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30
+
+**Paw Console can start a Claude command of your own.**
+
+- New: `paw-console --use my-claude` makes Paw Console start that command instead of `claude`. It can be a script or an alias from `~/.bashrc`, and it is remembered on that computer. `--use claude` goes back.
+- The installer takes `--use` too, so updating and choosing can be one step.
+
 ## 2026-12-29
 
 **Paw Console runs on SteamOS.**

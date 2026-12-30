@@ -63,6 +63,14 @@ Then look for **Paw Console** in the start menu. The taskbar shows Konsole's ico
 
 It starts the Claude Code you already have, with your own sign-in, and changes nothing in it: the look and the tool for reading a shown terminal are loaded for that window only. If Claude closes, the terminal stays, and `paw` starts it again. It opens in a folder of its own, `paw-console` in your home folder. The first time, Claude Code asks whether you trust that folder, and it remembers your answer. To work somewhere else, start it with `~/.local/share/paw-console/paw-console /path/to/folder`.
 
+Do you start Claude Code with a command of your own, such as a script or an alias with its own settings folder? Tell Paw Console once, and it remembers it on this computer, also after an update:
+
+```bash
+~/.local/share/paw-console/paw-console --use my-claude
+```
+
+`--use claude` goes back to the normal one. An alias works if it is in your `~/.bashrc`.
+
 Want to carry on from your phone? Start it with Claude Code's Remote Control on: `PAW_REMOTE="My computer" ~/.local/share/paw-console/paw-console`. The conversation then shows up in the Claude app under that name. Without `PAW_REMOTE`, nothing changes. If a Paw Console window is already open, close it first.
 
 ### Show Claude a terminal

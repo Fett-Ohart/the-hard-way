@@ -3,14 +3,27 @@
 # The strip above the terminal lets you show Claude one terminal (eye.py).
 # Claude wears The Hard Way, unless you ask for --plain.
 # Usage: paw-console [--continue] [--plain] [folder]
+#        paw-console --use COMMAND    start this command instead of claude from now on
 # It starts the claude command already on this computer and changes nothing in it.
 set -euo pipefail
 self=$(readlink -f "$0"); here=$(dirname "$self")
 
+# Which command starts Claude Code, remembered on this computer. Outside the program's folder, so an
+# update keeps it.
+choice=${XDG_CONFIG_HOME:-$HOME/.config}/paw-console/command
+if [[ ${1:-} == --use ]]; then
+  if [[ $# != 2 || ! $2 =~ ^[A-Za-z0-9_./][A-Za-z0-9_./+-]*$ ]]; then
+    echo "Give one command name without spaces, for example: paw-console --use claude" >&2; exit 2
+  fi
+  if [[ $2 == claude ]]; then rm -f -- "$choice"; else mkdir -p "$(dirname "$choice")"; printf '%s\n' "$2" >"$choice"; fi
+  echo "Paw Console starts \"$2\" from now on. In a window that is already open, close Claude and type: paw"
+  exit
+fi
+
 # Second half: runs inside the left terminal. It becomes a normal shell that starts Claude
 # first, so when Claude ends for any reason the terminal is still there.
 if [[ ${1:-} == --inside ]]; then
-  export PAW_LOOK=$2 PAW_TALK=$3 PAW_HERE=$here
+  export PAW_LOOK=$2 PAW_TALK=$3 PAW_HERE=$here PAW_CHOICE=$choice
   exec bash --rcfile "$here/inside.bashrc" -i
 fi
 

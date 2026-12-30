@@ -15,11 +15,19 @@ paw() {
   fi
   # Set PAW_REMOTE to a name to steer this conversation from the Claude app or claude.ai/code too.
   if [[ -n ${PAW_REMOTE:-} ]]; then args+=(--remote-control "$PAW_REMOTE"); fi
-  if ! type claude >/dev/null 2>&1; then
+  # The command chosen with --use, or plain claude. Read each time, so a new choice counts at the next "paw".
+  local cmd=claude
+  if [[ -s $PAW_CHOICE ]]; then read -r cmd <"$PAW_CHOICE" || true; fi
+  if [[ $cmd != claude ]] && ! type "$cmd" >/dev/null 2>&1; then
+    printf 'Paw Console is set to start "%s", but there is no such command here.\nTo go back to the normal one:  %q --use claude\nThen type:  paw\n' "$cmd" "$PAW_HERE/paw-console"
+    return 1
+  fi
+  if ! type "$cmd" >/dev/null 2>&1; then
     printf 'Claude Code is not installed here. See https://code.claude.com/docs/en/setup\n'
     return 1
   fi
-  claude "${args[@]}" "$@"
+  # eval, because the command may be an alias from your shell settings. --use lets only plain names through.
+  eval "$cmd $(printf '%q ' "${args[@]}" "$@")"
   printf '\nClaude has closed, and this is a normal terminal now.\nTo start Claude again, type:  paw\n\n'
 }
 if [[ $PAW_TALK == continue ]]; then paw --continue; else paw; fi
